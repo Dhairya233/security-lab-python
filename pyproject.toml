@@ -1,0 +1,33 @@
+[project]
+name = "seclab"
+version = "1.0.0"
+description = "Three small defensive-security tools: an auth log attack detector, safe password storage with scrypt, and a SQL injection demo with its fix."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []          # standard library only
+
+[tool.setuptools]
+packages = ["seclab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["real_cost: runs scrypt with the real (slow) production settings"]
+
+[tool.coverage.run]
+source = ["seclab"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "BLE", "SIM"]
+ignore = ["SIM905"]
+per-file-ignores = { "scripts/*" = ["E501"], "tests/*" = ["E501"] }
