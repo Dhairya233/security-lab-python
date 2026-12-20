@@ -84,7 +84,9 @@ def run_attacks() -> list[dict]:
                         outcome[version] = f"LEAKED {len(leaked)} password hashes"
                     else:
                         outcome[version] = f"returned {len(rows)} users" if rows else "returned nothing"
-            except sqlite3.Error as exc:  # the query itself broke: also a failure, and it can reveal internals
+            except (sqlite3.Error, sqlite3.Warning) as exc:
+                # the query itself broke: also a failure, and it can reveal internals. Python 3.10 reports a refused
+                # second statement as sqlite3.Warning, while 3.11 and later raise sqlite3.ProgrammingError.
                 outcome[version] = f"crashed ({type(exc).__name__})"
             outcome[f"{version}_users_left"] = con.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         results.append(outcome)
